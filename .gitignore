@@ -21,3 +21,7 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+/dist
+
+# Original camera image. The portfolio uses metadata-free WebP versions.
+/public/images/chip.jpg

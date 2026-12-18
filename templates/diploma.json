@@ -1,0 +1,13 @@
+{
+  "section": "education",
+  "id": "degree-name",
+  "kind": "Diploma",
+  "date": "2026-12-16",
+  "title": "Degree and field of study",
+  "organization": "School name",
+  "concentrations": [],
+  "minors": [],
+  "gpa": null,
+  "relevantCoursework": [],
+  "summary": "Describe your focus or capstone."
+}

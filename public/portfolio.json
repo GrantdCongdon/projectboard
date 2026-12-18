@@ -1,0 +1,176 @@
+{
+  "name": "Grant Congdon",
+  "role": "Electrical Engineer",
+  "intro": "Class of 2027 at Purdue University with a Bachelors in EE and Masters in ECE specializing in RF & optical engineering. Currently working on advancing quantum computing technology.",
+  "showExamples": false,
+  "resume": {
+    "name": "Grant Congdon — Résumé",
+    "path": "files/Resume.pdf"
+  },
+  "links": [],
+  "projects": [
+    {
+      "id": "24-ghz-rfic",
+      "title": "24 GHz RFIC Beamforming Front-End",
+      "category": "Extracurricular",
+      "organization": "Purdue IEEE Electron Devices Society",
+      "summary": "RFIC for communication & ranging using open-source tools on an academic process node",
+      "body": "As autonomous vehicles rise in popularity, it will be increasingly advantageous to combine ranging capabilities of current automotive radars with communication capabilities. This chip demonstrates a front-end of that communication & ranging front end with on-chip PLL, frequency multipliers, mixers, phase shifters, power amplifier, and LNA. The design team was student lead and used IHP's opne-source SG13CMOS5L process to reduce cost. This allows future groups to see all designs and layouts without needing access to specialized software like Cadence. As a member of the project, I designed and layed-out the VCO, frequency multipliers, and the buffers and interconnects between those circuit elements. I also developed an openEMS workflow for simulating inductors, transformers, baluns and MoM capacitors for the team to use in their designs.",
+      "image": "images/die-photo.webp",
+      "alt": "Micrograph of a silicon die showing octagonal spirals and metal interconnects",
+      "caption": "Die micrograph of the chip"
+    },
+    {
+      "id": "ota-comparator",
+      "title": "High-voltage comparator",
+      "category": "Professional",
+      "summary": "High-voltage 5-transistor OTA as one proposed solution to an edge-case limitation of a chip's fault-detection circuitry",
+      "body": "As one of my proposed solutions to an edge-case limitation on TI's flagship active cell balancing battery monitoring chip, I designed a five-transistor operational transconductance amplifier. The amplifier operated across a range of cell voltages, implemented hysteresis, could step down its output over 50V, and implemented overvoltage and clamping protections to hedge against aging effects.",
+      "image": "images/ota-comparator.webp",
+      "alt": "Five-transistor OTA with an NMOS differential pair, a PMOS current mirror, and a bias-controlled tail transistor. The output is at the common drain node on the right.",
+      "caption": "Example five-transistor OTA core"
+    },
+    {
+      "id": "4-ghz-waveguide",
+      "title": "4 GHz waveguide",
+      "category": "Academic",
+      "summary": "PCB-integrated waveguide for low-loss, single-mode RF transmission at 4 GHz",
+      "body": "Substate-integrated waveguides (SIWs) are specialized structures that allow low-loss propagation of RF signals within PCBs. I designed an SIW fed by tapered microstrips and optimized for single-mode operation at 4 GHz. The SIW and feedlines were modeled, simulated, and optimized in Ansys HFSS before being fabricated. At 4 GHz, the final simulation showed 1.12 dB of insertion loss and 35.8 dB of return loss.",
+      "image": "images/siw.png",
+      "alt": "Ansys HFSS simulation showing the electric field concentrated along the center of the waveguide between two parallel rows of vias, with tapered microstrip feeds at each end.",
+      "caption": "Simulated electric field of the TE₁₀ mode at 4 GHz"
+    },
+    {
+      "id": "chebyshev-filter",
+      "title": "Chebyshev low-pass filter",
+      "category": "Academic",
+      "summary": "Fourth-order switched-capacitor filter with a 10 MHz cutoff in 45 nm CMOS",
+      "body": "On-chip resistor tolerances can shift a filter's cutoff frequency. To reduce that sensitivity, I designed a switched-capacitor Chebyshev filter in Cadence using GPDK045. The filter cascades two second-order multiple-feedback stages, each built around a custom wide-swing folded-cascode op amp. After optimization and accounting for parasitics, simulations showed a 10.01 MHz cutoff, 2.77 dB of passband ripple, and 2.06 mW of power consumption.",
+      "image": "images/chebyshev-filter.webp",
+      "alt": "Two cascaded op-amp stages with switched capacitors in the input and feedback paths.",
+      "caption": "Simplified fourth-order Chebyshev low-pass filter"
+    }
+  ],
+  "career": [
+    {
+      "id": "texas-instruments",
+      "kind": "Role",
+      "title": "Analog IC Design Intern",
+      "organization": "Texas Instruments",
+      "date": "2026-05",
+      "endDate": "2026-08",
+      "summary": "Improved design of the flagship active cell balancer within the battery monitoring products group in the Knoxville, TN office",
+      "body": [
+        "Proposed 4 metal layer solutions to edge case limitation of battery-to-chip connection integrity detection circuit",
+        "Shared LLM-accelerated workflow for refining waveform plots and schematics with full-time design engineers",
+        "Discovered floating node failure mode in high voltage current mirror circuit and proposed metal layer solution"
+      ]
+    },
+    {
+      "id": "hana-technologies",
+      "kind": "Role",
+      "title": "Manufacturing Engineering Intern",
+      "organization": "Hana Technologies",
+      "date": "2025-05",
+      "endDate": "2025-08",
+      "summary": "Created new diagnostic tools and improved existing processes for troubleshooting RFID tags",
+      "body": [
+        "Initiated femtofarad-range network analyzer capacitance measurement procedure for RFID tag failure analysis",
+        "Wrote automated Python workflow for statistical analysis of 1M+ RFID die placement data points per week",
+        "Optimized RFID die removal process with up to 25× faster debonding via epoxy solvency experimentation",
+        "Revised 15-year-old S₁₁ parameter and peak frequency measurement procedure for RFID tag diagnostics"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "purdue-msece",
+      "kind": "Degree",
+      "title": "M.S. in Electrical and Computer Engineering",
+      "organization": "Purdue University, College of Engineering",
+      "date": "2027-05",
+      "expected": true,
+      "concentrations": [
+        "Fields and Optics",
+        "Microelectronics and Nanotechnology",
+        "Microelectronics and Advanced Semiconductors"
+      ],
+      "minors": [],
+      "gpa": null,
+      "relevantCoursework": []
+    },
+    {
+      "id": "purdue-bsee",
+      "kind": "Degree",
+      "title": "B.S. in Electrical Engineering",
+      "organization": "Purdue University, College of Engineering",
+      "date": "2027-05",
+      "expected": true,
+      "concentrations": ["RF & Optical Engineering"],
+      "minors": ["Mathematics", "Economics"],
+      "gpa": 3.87,
+      "relevantCoursework": []
+    }
+  ],
+  "leadership": [
+    {
+      "id": "ieee-learning",
+      "kind": "Role",
+      "title": "Head of Learning",
+      "organization": "Purdue IEEE Executive Board",
+      "date": "2026-05",
+      "endDate": "present",
+      "summary": "Organizing and running workshops to promote IEEE and improve the electrical engineering skills for all students on Purdue's campus",
+      "body": [
+        "Organized weekly workshop series for 125+ engineering students to design custom ESP32 breakout boards",
+        "Planning technical committee specific workshops to drive project awareness and develop technical skills",
+        "Hosting holiday-themed giveaway workshops to promote electrical engineering across Purdue community"
+      ]
+    },
+    {
+      "id": "electron-devices",
+      "kind": "Role",
+      "title": "Founding Member",
+      "organization": "Purdue IEEE Electron Devices Society",
+      "date": "2025-10",
+      "endDate": "present",
+      "summary": "Founded new technical team within Purdue IEEE that advances the limit of student-lead undergraduate electrical engineering projects",
+      "body": [
+        "Taped-out VCO, frequency multipliers, and buffer interconnects for 24GHz RFIC on IHP's SG13CMOS5L node",
+        "Developed openEMS simulation workflow for on-chip inductors, transformers, baluns, and MOM capacitors",
+        "Configured open source circuit editors/simulators, layout tools, and EM solvers for 20-person design team",
+        "Defining system architecture and designing readout circuitry for 22FDX silicon spin qubit quantum processor"
+      ]
+    },
+    {
+      "id": "mind-club",
+      "kind": "Role",
+      "title": "Advisor",
+      "organization": "Purdue Medical, Innovation, Networking, and Design Club",
+      "date": "2024-01",
+      "endDate": "present",
+      "summary": "Served as Head of R&D, President, and now Advisor helping transform MIND into parent organization of fast-moving, student-lead biomedical engineering project teams",
+      "body": [
+        "Increased club assets by over 50% ($7,000) for project materials, conference travel, and campus outreach events",
+        "Restarted inventory management, tracking 1000+ items limiting redundant purchases and expediting timelines",
+        "Ran 10+ workshops to teach over 100 students CAD, PCB layout, machine learning, and microcontroller basics",
+        "Restructured onboarding for improved member impact by focusing on early acquisition of project-specific skills"
+      ]
+    },
+    {
+      "id": "systems-man-cybernetics",
+      "kind": "Role",
+      "title": "Electrical Lead",
+      "organization": "Purdue IEEE Systems, Man, and Cybernetics Society",
+      "date": "2024-08",
+      "endDate": "2026-05",
+      "summary": "Led three biosignal sensing projects and taught students how to simulate circuits and design printed circuit boards",
+      "body": [
+        "Managed 3 projects resulting in manufacturing of 4 PCBs spanning EEG, pulse, and blood oxygenation sensing",
+        "Introduced 20 member team to LTSpice and KiCad for circuit and PCB design, simulation, and manufacturing",
+        "Led 25 person team through Cadence Virtuoso schematic and simulation basics for transistor-level circuit design",
+        "Audited PCB design to improve voltage accuracy, reduce electrical noise, and optimize LPF cut-off frequencies"
+      ]
+    }
+  ]
+}

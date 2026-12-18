@@ -1,0 +1,13 @@
+{
+  "section": "education",
+  "id": "education-update",
+  "kind": "Update",
+  "date": "2026-12-16",
+  "title": "Academic milestone",
+  "organization": "School or program",
+  "concentrations": [],
+  "minors": [],
+  "gpa": null,
+  "relevantCoursework": [],
+  "summary": "Describe the research, course, or achievement."
+}

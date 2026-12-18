@@ -1,0 +1,63 @@
+% Generic five-transistor CMOS OTA, with an externally supplied tail bias.
+% This example shows only the transconductance stage of a comparator.
+\documentclass[border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{sfmath}
+\usepackage[american]{circuitikz}
+
+\definecolor{paper}{HTML}{102849}
+\definecolor{gridline}{HTML}{203B5C}
+\definecolor{wire}{HTML}{EBF5FF}
+\definecolor{signal}{HTML}{65E2F5}
+
+\ctikzset{
+  tripoles/mos style/arrows, tripoles/pmos style/nocircle,
+  tripoles/nmos/arrow pos=0.68, tripoles/pmos/arrow pos=0.32,
+  tripoles/nmos/width=0.84, tripoles/pmos/width=0.84,
+  tripoles/nmos/height=1.02, tripoles/pmos/height=1.02,
+  tripoles/nmos/base width=0.42, tripoles/pmos/base width=0.42,
+  tripoles/nmos/base height=0.57, tripoles/pmos/base height=0.57,
+  tripoles/nmos/gate height=0.40, tripoles/pmos/gate height=0.40
+}
+\begin{document}
+\begin{circuitikz}[
+    color=wire, line width=1.25pt, line cap=round, line join=round,
+    font=\LARGE,
+    port/.style={circle, draw=signal, fill=paper, inner sep=0pt, minimum size=5.5pt},
+    junction/.style={circle, fill=wire, inner sep=0pt, minimum size=5pt},
+    pinlabel/.style={text=signal, inner sep=5pt}
+  ]
+  % Match the 7:4 project thumbnail, including a margin for hover zoom.
+  \fill[paper] (-7.1,-0.1) rectangle (7.1,8.1);
+  \draw[gridline,line width=0.25pt,step=0.5] (-7,0) grid (7,8);
+
+  % M1 and M2 form the NMOS input pair. M5 sets the tail current.
+  \node[nmos,anchor=S]           (M1) at (-2.5,2.70) {};
+  \node[nmos,anchor=S,xscale=-1] (M2) at ( 2.5,2.70) {};
+  \node[nmos,anchor=S]           (M5) at ( 0,1.22) {};
+  \draw (M1.S) -- (0,2.70) node[junction] (tail) {} -- (M2.S);
+  \draw (M5.D) -- (tail.center);
+  \draw (M5.S) ++(-0.55,0) -- ++(1.10,0);
+  \node[pinlabel,below] at (M5.S) {$V_{\mathrm{SS}}$};
+
+  % M3 is diode-connected. M3 and M4 form the PMOS mirror load.
+  \node[pmos,anchor=S,xscale=-1] (M3) at (-2.5,6.78) {};
+  \node[pmos,anchor=S]           (M4) at ( 2.5,6.78) {};
+  \draw (M3.S) -- (M4.S) node[midway,pinlabel,above] {$V_{\mathrm{DD}}$};
+  \draw (M3.D) -- (M1.D) coordinate[midway] (sense);
+  \draw (M4.D) -- (M2.D) coordinate[midway] (out);
+  \draw (M3.G) -- (M4.G);
+  \draw (sense) node[junction] {} -| (-1.1,0 |- M3.G) node[junction] {};
+
+  % An increase at the left gate increases the mirror current into Vout.
+  \draw (M1.G) -- (-4.75,0 |- M1.G) node[port] {} node[pinlabel,left] {$V_{\mathrm{in}+}$};
+  \draw (M2.G) -- ( 4.75,0 |- M2.G) node[port] {} node[pinlabel,right] {$V_{\mathrm{in}-}$};
+  \draw (M5.G) -- (-4.75,0 |- M5.G) node[port] {} node[pinlabel,left] {$V_{\mathrm{bias}}$};
+  \draw (out) node[junction] {} -- (4.75,0 |- out) node[port] {} node[pinlabel,right] {$V_{\mathrm{out}}$};
+
+  \pgfresetboundingbox
+  \path[use as bounding box] (-7,0) rectangle (7,8);
+\end{circuitikz}
+\end{document}

@@ -1,0 +1,69 @@
+% Fourth-order low-pass filter, simplified to two single-ended MFB stages.
+% The ideal switches operate on two non-overlapping clock phases.
+% The two stages use different capacitor ratios. Bias and supply nets omitted.
+\documentclass[border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{sfmath}
+\usepackage[american]{circuitikz}
+
+\definecolor{paper}{HTML}{102849}
+\definecolor{gridline}{HTML}{203B5C}
+\definecolor{wire}{HTML}{EBF5FF}
+\definecolor{signal}{HTML}{65E2F5}
+
+\ctikzset{
+  bipoles/thickness=1.1, tripoles/thickness=1.1,
+  monopoles/ground/width=0.42, monopoles/ground/thickness=0.9,
+  bipoles/capacitor/height=0.55, bipoles/capacitor/width=0.15,
+  bipoles/nos/width=0.48, bipoles/nos/height=0.49,
+  tripoles/op amp/width=1.85, tripoles/op amp/height=1.68,
+  tripoles/op amp/font=\Large\boldmath
+}
+
+% A sampling capacitor alternates between the two ends of the branch.
+\newcommand{\samplecell}{%
+  \draw (-1.45,0) to[nos] (0,0) node[junction] {} to[nos] (1.45,0);
+  \draw (0,0) to[C] (0,-1.35) node[ground] {};
+}
+
+\begin{document}
+\begin{circuitikz}[
+    color=wire, line width=1.8pt, line cap=round, line join=round,
+    font=\huge,
+    port/.style={circle, draw=signal, fill=paper, inner sep=0pt, minimum size=8pt},
+    junction/.style={circle, fill=wire, inner sep=0pt, minimum size=7pt},
+    pinlabel/.style={text=signal, below=8pt}
+  ]
+  \fill[paper] (-0.1,-0.1) rectangle (21.1,12.1);
+  \draw[gridline,line width=0.375pt,step=0.75] (0,0) grid (21,12);
+
+  \foreach \stage/\offset in {a/1.05,b/10.5} {
+    \begin{scope}[shift={(\offset,4.875)}]
+      % Input, shunt capacitance and summing node.
+      \coordinate (in\stage) at (0,0);
+      \begin{scope}[xshift=1.45cm] \samplecell \end{scope}
+      \draw (2.9,0) node[junction] {} to[C] (2.9,-1.35) node[ground] {};
+      \begin{scope}[xshift=4.35cm] \samplecell \end{scope}
+      \node[op amp,anchor=-] (amp) at (6,0) {};
+      \draw (5.8,0) node[junction] {} -- (amp.-);
+      \draw (amp.+) -| (5.8,-1.35) node[ground] {};
+      \draw (amp.out) -- (8.9,0 |- amp.out) coordinate (out\stage) node[junction] {};
+
+      % Capacitive feedback to the inverting input, switched feedback
+      % to the shunt node. Sample the output on phase 1.
+      \draw (5.8,0) -- (5.8,1.5) to[C] (8.9,1.5) node[junction] {} -- (out\stage);
+      \draw (2.9,0) -- (2.9,4.2) -- (4.45,4.2);
+      \begin{scope}[shift={(5.9,4.2)}] \samplecell \end{scope}
+      \draw (7.35,4.2) -- (8.9,4.2) -- (8.9,1.5);
+    \end{scope}
+  }
+  \draw (ina) node[port] {} node[pinlabel] {$V_{\mathrm{in}}$};
+  \draw (outa) -| (inb);
+  \draw (outb) -- (20.05,0 |- outb) node[port] {} node[pinlabel,xshift=-0.4cm] {$V_{\mathrm{out}}$};
+
+  \pgfresetboundingbox
+  \path[use as bounding box] (0,0) rectangle (21,12);
+\end{circuitikz}
+\end{document}

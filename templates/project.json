@@ -1,0 +1,9 @@
+{
+  "section": "projects",
+  "id": "project-name",
+  "category": "Professional",
+  "date": "2026-12-16",
+  "title": "Project name",
+  "summary": "Describe the problem and the result in one or two sentences.",
+  "body": "Describe your role, the design decisions, and how you verified the result."
+}
